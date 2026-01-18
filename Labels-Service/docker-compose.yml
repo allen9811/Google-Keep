@@ -1,0 +1,15 @@
+services:
+  label-service:
+    image: postgres:16
+    container_name: labels_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: google_keep_labels_db
+      POSTGRES_USER: labelsuser
+      POSTGRES_PASSWORD: labelpassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

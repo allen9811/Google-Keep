@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: LabelsService
+  datasource:
+    url: jdbc:postgresql://localhost:5432/google_keep_labels_db
+    username: labelsuser
+    password: labelpassword
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:THIS_IS_A_64_CHAR_SECRET_CHANGE_ME_PLEASE_1234567890!!!!}
+
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2.jwt: DEBUG
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

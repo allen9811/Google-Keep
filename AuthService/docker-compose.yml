@@ -1,0 +1,15 @@
+services:
+  auth-service:
+    image: postgres:16
+    container_name: auth_db
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_DB: google_keep_auth_db
+      POSTGRES_USER: authuser
+      POSTGRES_PASSWORD: authpassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

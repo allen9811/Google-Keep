@@ -1,0 +1,10 @@
+services:
+  notes-service:
+    image: postgres:16
+    container_name: notes_db
+    ports:
+      - "5441:5432"
+    environment:
+      POSTGRES_DB: google_keep_notes_db
+      POSTGRES_USER: notesuser
+      POSTGRES_PASSWORD: notespassword

@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: GatewayServer
+  cloud:
+    gateway:
+      routes:
+      - id: auth-service
+        uri: lb://AuthService
+        predicates:
+          - Path=/api/auth/**
+      - id: labels-service
+        uri: lb://LabelsService
+        predicates:
+          - Path=/api/labels/**
+      - id: media-service
+        uri: lb://MediaService
+        predicates:
+          - Path=/api/media/**
+      - id: notes-service
+        uri: lb://NotesService
+        predicates:
+          - Path=/api/notes/**
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowed-origins:
+              - "http://localhost:4200"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers:
+              - "*"
+            exposed-headers:
+              - Authorization
+            allow-credentials: false
+
+server:
+  port: 8080
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

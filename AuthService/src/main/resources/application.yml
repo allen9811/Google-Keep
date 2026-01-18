@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: AuthService
+  datasource:
+    url: jdbc:postgresql://localhost:5435/google_keep_auth_db
+    username: authuser
+    password: authpassword
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:THIS_IS_A_64_CHAR_SECRET_CHANGE_ME_PLEASE_1234567890!!!!}
+    expiration-minutes : 1500
+    issuer: AuthService
+
+server:
+  port: 8081
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
